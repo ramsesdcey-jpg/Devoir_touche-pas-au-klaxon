@@ -7,3 +7,4 @@
 /.phpunit-watcher.yml
 /node_modules/
 /public/assets/css/*.map
+/config/database.php
