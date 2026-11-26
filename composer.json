@@ -1,5 +1,10 @@
 {
     "require": {
         "bramus/router": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
     }
 }
