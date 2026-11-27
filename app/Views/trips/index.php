@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Core\Security;
+
 ?>
 
 <!DOCTYPE html>
@@ -15,6 +17,53 @@ declare(strict_types=1);
 
 <body>
     <h1>Touche pas au klaxon</h1>
+
+    <?php if (Security::isLoggedIn()): ?>
+        <p>
+            Bienvenue,
+            <?= htmlspecialchars(
+                (string) $_SESSION['user']['prenom'],
+                ENT_QUOTES,
+                'UTF-8'
+            ) ?>
+            <?= htmlspecialchars(
+                (string) $_SESSION['user']['nom'],
+                ENT_QUOTES,
+                'UTF-8'
+            ) ?>
+        </p>
+
+        <?php if (Security::isAdmin()): ?>
+            <p>Compte administrateur</p>
+        <?php endif; ?>
+
+        <form method="POST" action="/deconnexion">
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="<?= Security::csrfToken() ?>"
+            >
+            <button type="submit">Déconnexion</button>
+        </form>
+    <?php else: ?>
+        <a href="/connexion">Se connecter</a>
+    <?php endif; ?>
+
+
+    <?php
+    $flash = $_SESSION['flash_success'] ?? null;
+    unset($_SESSION['flash_success']);
+    ?>
+
+    <?php if (is_string($flash)): ?>
+        <p role="status" style="color: green;">
+            <?= htmlspecialchars(
+                $flash,
+                ENT_QUOTES,
+                'UTF-8'
+            ) ?>
+        </p>
+    <?php endif; ?>
 
     <h2>Trajets disponibles</h2>
 
