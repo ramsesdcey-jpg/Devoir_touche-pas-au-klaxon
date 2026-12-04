@@ -99,7 +99,6 @@ class TripManageController
             header("Location: /trajets/$id/modifier", true, 303);
             exit;
         }
-
         
             $_SESSION['flash_success'] =
                 'Trajet modifié avec succès !';
