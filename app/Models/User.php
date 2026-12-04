@@ -34,4 +34,26 @@ class User
 
         return $statement->fetch(PDO::FETCH_ASSOC);
     }
+
+
+    /**
+     * Récupère les coordonnées d'un employé.
+     *
+     * @return array<string, mixed>|false
+     */
+    public function findById(int $id): array|false
+    {
+        $pdo = Database::connect();
+
+        $statement = $pdo->prepare(
+            'SELECT id_utilisateur, nom, prenom, email, telephone
+            FROM utilisateurs
+            WHERE id_utilisateur = :id'
+        );
+
+        $statement->execute(['id' => $id]);
+
+        return $statement->fetch(PDO::FETCH_ASSOC);
+    }
+
 }

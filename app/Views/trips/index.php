@@ -33,6 +33,12 @@ use App\Core\Security;
             ) ?>
         </p>
 
+        <p>
+            <a href="/trajets/nouveau">
+                Proposer un trajet
+            </a>
+        </p>
+
         <?php if (Security::isAdmin()): ?>
             <p>Compte administrateur</p>
         <?php endif; ?>
@@ -48,7 +54,6 @@ use App\Core\Security;
     <?php else: ?>
         <a href="/connexion">Se connecter</a>
     <?php endif; ?>
-
 
     <?php
     $flash = $_SESSION['flash_success'] ?? null;
@@ -78,6 +83,10 @@ use App\Core\Security;
                     <th>Arrivée</th>
                     <th>Date d'arrivée</th>
                     <th>Places disponibles</th>
+                    
+                    <?php if (Security::isLoggedIn()): ?>
+                        <th>Actions</th>
+                    <?php endif; ?>
                 </tr>
             </thead>
 
@@ -114,9 +123,45 @@ use App\Core\Security;
                             ) ?>
                         </td>
 
+                        
                         <td>
                             <?= (int) $trip['places_disponibles'] ?>
                         </td>
+
+                        <?php if (Security::isLoggedIn()): ?>
+                            <td>
+                                <?php
+                                $canManage = Security::isAdmin()
+                                    || (int) $trip['id_utilisateur']
+                                        === (int) $_SESSION['user']['id'];
+                                ?>
+
+                                <?php if ($canManage): ?>
+                                    <a href="/trajets/<?= (int) $trip['id_trajet'] ?>/modifier">
+                                        Modifier
+                                    </a>
+
+                                    <form method="POST"
+                                          action="/trajets/<?= (int) $trip['id_trajet'] ?>/supprimer"
+                                          onsubmit="return confirm('Supprimer ce trajet ?');"
+                                          style="display: inline;">
+
+                                        <input type="hidden"
+                                               name="csrf_token"
+                                               value="<?= htmlspecialchars(
+                                                   Security::csrfToken(),
+                                                   ENT_QUOTES,
+                                                   'UTF-8'
+                                               ) ?>">
+
+                                        <button type="submit">
+                                            Supprimer
+                                        </button>
+                                    </form>
+                                <?php endif; ?>
+                            </td>
+                        <?php endif; ?>
+
                     </tr>
                 <?php endforeach; ?>
             </tbody>
