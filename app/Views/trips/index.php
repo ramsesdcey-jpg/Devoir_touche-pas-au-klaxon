@@ -39,8 +39,15 @@ use App\Core\Security;
             </a>
         </p>
 
+    
         <?php if (Security::isAdmin()): ?>
             <p>Compte administrateur</p>
+
+            <p>
+                <a href="/admin">
+                    Accéder au tableau de bord administrateur
+                </a>
+            </p>
         <?php endif; ?>
 
         <form method="POST" action="/deconnexion">

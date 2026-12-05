@@ -35,7 +35,6 @@ class User
         return $statement->fetch(PDO::FETCH_ASSOC);
     }
 
-
     /**
      * Récupère les coordonnées d'un employé.
      *
@@ -54,6 +53,32 @@ class User
         $statement->execute(['id' => $id]);
 
         return $statement->fetch(PDO::FETCH_ASSOC);
+    }
+    
+    /**
+     * Récupère la liste de tous les employés.
+     *
+     * Les mots de passe ne sont jamais retournés.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function findAll(): array
+    {
+        $pdo = Database::connect();
+
+        $sql = "SELECT
+                    id_utilisateur,
+                    nom,
+                    prenom,
+                    email,
+                    telephone,
+                    role
+                FROM utilisateurs
+                ORDER BY nom ASC, prenom ASC";
+
+        $statement = $pdo->query($sql);
+
+        return $statement->fetchAll(PDO::FETCH_ASSOC);
     }
 
 }

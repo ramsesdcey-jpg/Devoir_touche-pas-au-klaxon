@@ -10,6 +10,8 @@ use App\Controllers\AuthController;
 use App\Controllers\TripController;
 use App\Controllers\TripCreateController;
 use App\Controllers\TripManageController;
+use App\Controllers\AdminController;
+use App\Controllers\AgencyManageController;
 use App\Core\Security;
 use Bramus\Router\Router;
 
@@ -60,6 +62,48 @@ $router->post(
     '/trajets/(\d+)/supprimer',
     function (string $id): void {
         (new TripManageController())->delete((int) $id);
+    }
+);
+
+$router->get('/admin', function (): void {
+    (new AdminController())->index();
+});
+
+$router->get('/admin/utilisateurs', function (): void {
+    (new AdminController())->users();
+});
+
+$router->get('/admin/agences', function (): void {
+    (new AdminController())->agencies();
+});
+
+
+$router->get('/admin/agences/nouvelle', function (): void {
+    (new AgencyManageController())->create();
+});
+
+$router->post('/admin/agences/nouvelle', function (): void {
+    (new AgencyManageController())->store();
+});
+
+$router->get(
+    '/admin/agences/(\d+)/modifier',
+    function (string $id): void {
+        (new AgencyManageController())->edit((int) $id);
+    }
+);
+
+$router->post(
+    '/admin/agences/(\d+)/modifier',
+    function (string $id): void {
+        (new AgencyManageController())->update((int) $id);
+    }
+);
+
+$router->post(
+    '/admin/agences/(\d+)/supprimer',
+    function (string $id): void {
+        (new AgencyManageController())->delete((int) $id);
     }
 );
 
