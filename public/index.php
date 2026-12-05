@@ -107,4 +107,8 @@ $router->post(
     }
 );
 
+$router->get('/admin/trajets', function (): void {
+    (new AdminController())->trips();
+});
+
 $router->run();

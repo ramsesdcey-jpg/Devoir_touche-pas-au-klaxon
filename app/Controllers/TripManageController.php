@@ -103,8 +103,14 @@ class TripManageController
             $_SESSION['flash_success'] =
                 'Trajet modifié avec succès !';
 
-            header('Location: /', true, 303);
+            
+            $destination = Security::isAdmin()
+                ? '/admin/trajets'
+                : '/';
+
+            header('Location: ' . $destination, true, 303);
             exit;
+
     }
 
     /**
@@ -129,12 +135,17 @@ class TripManageController
             return;
         }
 
-        $_SESSION['flash_success'] = $deleted
-            ? 'Trajet supprimé avec succès !'
-            : 'Aucun trajet supprimé.';
+            $_SESSION['flash_success'] = $deleted
+                ? 'Trajet supprimé avec succès !'
+                : 'Aucun trajet supprimé.';
 
-        header('Location: /', true, 303);
-        exit;
+            
+            $destination = Security::isAdmin()
+                ? '/admin/trajets'
+                : '/';
+
+            header('Location: ' . $destination, true, 303);
+            exit;
     }
 
     /**

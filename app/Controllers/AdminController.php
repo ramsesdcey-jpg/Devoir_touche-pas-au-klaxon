@@ -7,6 +7,7 @@ namespace App\Controllers;
 use App\Core\Security;
 use App\Models\Agency;
 use App\Models\User;
+use App\Models\Trip;
 
 class AdminController
 {
@@ -62,4 +63,18 @@ class AdminController
         require dirname(__DIR__)
             . '/Views/admin/agencies.php';
     }
+
+    /**
+     * Affiche tous les trajets pour l'administrateur.
+     */
+    public function trips(): void
+    {
+        $this->requireAdmin();
+
+        $trips = (new Trip())->findAllForAdmin();
+
+        require dirname(__DIR__)
+            . '/Views/admin/trips.php';
+    }
+
 }

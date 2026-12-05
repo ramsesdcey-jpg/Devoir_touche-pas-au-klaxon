@@ -178,4 +178,80 @@ class Trip
 
         return $statement->rowCount() > 0;
     }
+
+    /**
+     * Récupère tous les trajets pour l'administration.
+     *
+     * Inclut les trajets passés et complets.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function findAllForAdmin(): array
+    {
+        $pdo = Database::connect();
+
+        $sql = "
+            SELECT
+                t.id_trajet,
+                t.id_utilisateur,
+                t.depart_at,
+                t.arrivee_at,
+                t.places_total,
+                t.places_disponibles,
+                d.ville AS ville_depart,
+                a.ville AS ville_arrivee,
+                u.nom,
+                u.prenom
+            FROM trajets AS t
+            INNER JOIN agences AS d
+                ON t.id_agence_depart = d.id_agence
+            INNER JOIN agences AS a
+                ON t.id_agence_arrivee = a.id_agence
+            INNER JOIN utilisateurs AS u
+                ON t.id_utilisateur = u.id_utilisateur
+            ORDER BY t.depart_at DESC
+        ";
+
+        $statement = $pdo->query($sql);
+
+        return $statement->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    /**
+     * Récupère les détails des trajets disponibles.
+     *
+     * À utiliser uniquement pour un utilisateur connecté.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function getAvailableTripDetails(): array
+    {
+        $pdo = Database::connect();
+
+        $sql = "
+            SELECT
+                t.id_trajet,
+                t.places_total,
+                u.nom,
+                u.prenom,
+                u.telephone,
+                u.email
+            FROM trajets AS t
+            INNER JOIN utilisateurs AS u
+                ON t.id_utilisateur = u.id_utilisateur
+            WHERE t.places_disponibles > 0
+            AND t.depart_at > NOW()
+        ";
+
+        $statement = $pdo->query($sql);
+        $rows = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+        $details = [];
+
+        foreach ($rows as $row) {
+            $details[(int) $row['id_trajet']] = $row;
+        }
+
+        return $details;
+    }
 }
