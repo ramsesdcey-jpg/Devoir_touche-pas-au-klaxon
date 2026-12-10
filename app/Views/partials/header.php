@@ -7,11 +7,11 @@ use App\Core\Security;
 $isLoggedIn = Security::isLoggedIn();
 $isAdmin = Security::isAdmin();
 
-$user = $_SESSION['user'] ?? [];
+$headerUser = $_SESSION['user'] ?? [];
 
 $fullName = trim(
-    (string) ($user['prenom'] ?? '') . ' ' .
-    (string) ($user['nom'] ?? '')
+    (string) ($headerUser['prenom'] ?? '') . ' ' .
+    (string) ($headerUser['nom'] ?? '')
 );
 ?>
 

@@ -35,8 +35,9 @@ class User
         return $statement->fetch(PDO::FETCH_ASSOC);
     }
 
+    
     /**
-     * Récupère les coordonnées d'un employé.
+     * Recherche un utilisateur par son identifiant.
      *
      * @return array<string, mixed>|false
      */
@@ -45,15 +46,24 @@ class User
         $pdo = Database::connect();
 
         $statement = $pdo->prepare(
-            'SELECT id_utilisateur, nom, prenom, email, telephone
+            'SELECT
+                id_utilisateur,
+                nom,
+                prenom,
+                email,
+                telephone,
+                role
             FROM utilisateurs
             WHERE id_utilisateur = :id'
         );
 
-        $statement->execute(['id' => $id]);
+        $statement->execute([
+            'id' => $id,
+        ]);
 
         return $statement->fetch(PDO::FETCH_ASSOC);
     }
+
     
     /**
      * Récupère la liste de tous les employés.

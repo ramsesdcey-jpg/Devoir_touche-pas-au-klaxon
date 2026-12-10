@@ -110,7 +110,7 @@ class TripCreateController
 
         if (!$valid) {
             $_SESSION['trip_error'] =
-                'Vérifie les agences, les dates et les places.';
+                'Erreur. Vérifiez les agences, les dates et les places.';
 
             $_SESSION['trip_old'] = array_filter(
                 $_POST,

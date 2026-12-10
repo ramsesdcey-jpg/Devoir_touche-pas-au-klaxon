@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 use App\Core\Security;
 
+/**
+ * Échappe une valeur avant affichage HTML.
+ */
 function e(mixed $value): string
 {
     return htmlspecialchars(
@@ -13,125 +16,227 @@ function e(mixed $value): string
     );
 }
 
+/**
+ * Formate une date SQL pour un input datetime-local.
+ */
 function tripDate(string $value): string
 {
     return date('Y-m-d\TH:i', strtotime($value));
 }
+
+$returnUrl = Security::isAdmin()
+    ? '/admin/trajets'
+    : '/';
 ?>
 
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Modifier un trajet</title>
-</head>
-<body>
-    <h1>Touche pas au klaxon 🚗</h1>
-    <h2>Modifier le trajet n°<?= (int) $trip['id_trajet'] ?></h2>
 
-    <p><a href="/">Retour à l'accueil</a></p>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+            content="width=device-width, initial-scale=1.0">
 
-    <?php if (is_string($error)): ?>
-        <p role="alert" style="color: red;">
-            <?= e($error) ?>
-        </p>
-    <?php endif; ?>
+        <title>Modifier un trajet - Touche pas au klaxon</title>
 
-    <form method="POST"
-          action="/trajets/<?= (int) $trip['id_trajet'] ?>/modifier">
+        <link rel="stylesheet" href="/assets/css/main.css">
+    </head>
 
-        <input type="hidden"
-               name="csrf_token"
-               value="<?= e(Security::csrfToken()) ?>">
+    <body>
+        <?php require dirname(__DIR__) . '/partials/header.php'; ?>
 
-        <?php
-        foreach ([
-            'agence_depart' => 'id_agence_depart',
-            'agence_arrivee' => 'id_agence_arrivee',
-        ] as $field => $column):
-        ?>
-            <p>
-                <label for="<?= e($field) ?>">
-                    <?= $field === 'agence_depart'
-                        ? 'Agence de départ'
-                        : "Agence d'arrivée" ?>
-                </label>
+        <main class="container py-5">
+            <section class="content-panel">
 
-                <select name="<?= e($field) ?>"
-                        id="<?= e($field) ?>"
-                        required>
-                    <?php foreach ($agencies as $agency): ?>
-                        <option
-                            value="<?= (int) $agency['id_agence'] ?>"
+                <h1 class="page-heading">
+                    Modifier le trajet n°<?= (int) $trip['id_trajet'] ?>
+                </h1>
+
+                <p class="mb-4">
+                    <a
+                        href="<?= $returnUrl ?>"
+                        class="btn btn-outline-secondary btn-sm"
+                    >
+                        Retour à la liste des trajets
+                    </a>
+                </p>
+
+                <?php if (is_string($error)): ?>
+                    <div class="alert alert-danger" role="alert">
+                        <?= e($error) ?>
+                    </div>
+                <?php endif; ?>
+
+                <form
+                    method="POST"
+                    action="/trajets/<?= (int) $trip['id_trajet'] ?>/modifier"
+                >
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="<?= e(Security::csrfToken()) ?>"
+                    >
+
+                    <fieldset>
+                        <legend class="fs-5 fw-semibold mb-3">
+                            Informations du trajet
+                        </legend>
+
+                        <div class="row g-3">
+
                             <?php
-                            $selected = $old[$field]
-                                ?? $trip[$column];
-                            echo (string) $selected
-                                === (string) $agency['id_agence']
-                                ? 'selected'
-                                : '';
+                            foreach ([
+                                'agence_depart' => 'id_agence_depart',
+                                'agence_arrivee' => 'id_agence_arrivee',
+                            ] as $field => $column):
                             ?>
+                                <div class="col-md-6">
+
+                                    <label
+                                        for="<?= e($field) ?>"
+                                        class="form-label"
+                                    >
+                                        <?= $field === 'agence_depart'
+                                            ? 'Agence de départ'
+                                            : "Agence d'arrivée" ?>
+                                    </label>
+
+                                    <select
+                                        name="<?= e($field) ?>"
+                                        id="<?= e($field) ?>"
+                                        class="form-select"
+                                        required
+                                    >
+                                        <?php foreach ($agencies as $agency): ?>
+                                            <option
+                                                value="<?= (int) $agency['id_agence'] ?>"
+                                                <?php
+                                                $selected = $old[$field]
+                                                    ?? $trip[$column];
+
+                                                echo (string) $selected
+                                                    === (string) $agency['id_agence']
+                                                    ? 'selected'
+                                                    : '';
+                                                ?>
+                                            >
+                                                <?= e($agency['ville']) ?>
+                                            </option>
+                                        <?php endforeach; ?>
+                                    </select>
+
+                                </div>
+                            <?php endforeach; ?>
+
+                            <div class="col-md-6">
+                                <label
+                                    for="depart_at"
+                                    class="form-label"
+                                >
+                                    Date et heure de départ
+                                </label>
+
+                                <input
+                                    type="datetime-local"
+                                    id="depart_at"
+                                    name="depart_at"
+                                    class="form-control"
+                                    value="<?= e(
+                                        $old['depart_at']
+                                        ?? tripDate($trip['depart_at'])
+                                    ) ?>"
+                                    required
+                                >
+                            </div>
+
+                            <div class="col-md-6">
+                                <label
+                                    for="arrivee_at"
+                                    class="form-label"
+                                >
+                                    Date et heure d'arrivée
+                                </label>
+
+                                <input
+                                    type="datetime-local"
+                                    id="arrivee_at"
+                                    name="arrivee_at"
+                                    class="form-control"
+                                    value="<?= e(
+                                        $old['arrivee_at']
+                                        ?? tripDate($trip['arrivee_at'])
+                                    ) ?>"
+                                    required
+                                >
+                            </div>
+
+                            <div class="col-md-6">
+                                <label
+                                    for="places_total"
+                                    class="form-label"
+                                >
+                                    Places totales
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="places_total"
+                                    name="places_total"
+                                    class="form-control"
+                                    min="1"
+                                    value="<?= e(
+                                        $old['places_total']
+                                        ?? $trip['places_total']
+                                    ) ?>"
+                                    required
+                                >
+                            </div>
+
+                            <div class="col-md-6">
+                                <label
+                                    for="places_disponibles"
+                                    class="form-label"
+                                >
+                                    Places disponibles
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="places_disponibles"
+                                    name="places_disponibles"
+                                    class="form-control"
+                                    min="0"
+                                    value="<?= e(
+                                        $old['places_disponibles']
+                                        ?? $trip['places_disponibles']
+                                    ) ?>"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+                    </fieldset>
+
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
                         >
-                            <?= e($agency['ville']) ?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
-            </p>
-        <?php endforeach; ?>
+                            Enregistrer les modifications
+                        </button>
 
-        <p>
-            <label for="depart_at">Départ</label>
-            <input type="datetime-local"
-                   id="depart_at"
-                   name="depart_at"
-                   value="<?= e(
-                       $old['depart_at']
-                       ?? tripDate($trip['depart_at'])
-                   ) ?>"
-                   required>
-        </p>
+                        <a
+                            href="<?= $returnUrl ?>"
+                            class="btn btn-outline-secondary"
+                        >
+                            Annuler
+                        </a>
+                    </div>
+                </form>
 
-        <p>
-            <label for="arrivee_at">Arrivée</label>
-            <input type="datetime-local"
-                   id="arrivee_at"
-                   name="arrivee_at"
-                   value="<?= e(
-                       $old['arrivee_at']
-                       ?? tripDate($trip['arrivee_at'])
-                   ) ?>"
-                   required>
-        </p>
+            </section>
+        </main>
 
-        <p>
-            <label for="places_total">Places totales</label>
-            <input type="number"
-                   id="places_total"
-                   name="places_total"
-                   min="1"
-                   value="<?= e(
-                       $old['places_total']
-                       ?? $trip['places_total']
-                   ) ?>"
-                   required>
-        </p>
-
-        <p>
-            <label for="places_disponibles">
-                Places disponibles
-            </label>
-            <input type="number"
-                   id="places_disponibles"
-                   name="places_disponibles"
-                   min="0"
-                   value="<?= e(
-                       $old['places_disponibles']
-                       ?? $trip['places_disponibles']
-                   ) ?>"
-                   required>
-        </p>
-
-        <button type="submit">Enregistrer les modifications</button>
-    </form>
-</body>
+        <?php require dirname(__DIR__) . '/partials/footer.php'; ?>
+    </body>
 </html>
