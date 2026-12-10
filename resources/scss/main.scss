@@ -1,0 +1,130 @@
+// ==========================================
+// TOUCHE PAS AU KLAXON
+// Charte graphique officielle
+// ==========================================
+
+// Palette imposée
+$color-background: #f1f8fc;
+$color-blue: #0074c7;
+$color-dark-blue: #00497c;
+$color-dark: #384050;
+$color-red: #cd2c2e;
+$color-green: #82b864;
+
+// Variables Bootstrap personnalisées
+$primary: $color-blue;
+$secondary: $color-dark;
+$success: $color-green;
+$danger: $color-red;
+$info: $color-dark-blue;
+
+$body-bg: $color-background;
+$body-color: $color-dark;
+
+$font-family-sans-serif:
+    "Segoe UI", Arial, sans-serif;
+
+$border-radius: 0.5rem;
+$border-radius-lg: 0.9rem;
+
+// Génération du CSS Bootstrap personnalisé
+@import "bootstrap/scss/bootstrap";
+
+// ==========================================
+// STRUCTURE GÉNÉRALE
+// ==========================================
+
+body {
+    min-height: 100vh;
+}
+
+.site-header {
+    background-color: $color-dark-blue;
+    color: #fff;
+}
+
+.site-header a:not(.btn) {
+    color: #fff;
+}
+
+.site-header a:not(.btn):hover {
+    color: #dceffa;
+}
+
+.site-header .btn-light {
+    color: #00497c;
+}
+
+.site-header .btn-light:hover {
+    color: #00497c;
+}
+
+.site-footer {
+    background-color: $color-dark-blue;
+    color: #fff;
+    padding: 1.25rem 0;
+    margin-top: 3rem;
+}
+
+.page-heading {
+    color: $color-dark-blue;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+// ==========================================
+// CONTENU
+// ==========================================
+
+.content-panel {
+    background-color: #fff;
+    border-radius: $border-radius-lg;
+    padding: 1.5rem;
+    box-shadow: 0 4px 18px rgb(0 0 0 / 6%);
+}
+
+.table {
+    vertical-align: middle;
+}
+
+.table thead th {
+    background-color: $color-dark-blue;
+    color: #fff;
+    border-color: $color-dark-blue;
+}
+
+.actions-cell {
+    min-width: 150px;
+    white-space: nowrap;
+}
+
+.actions-cell .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+}
+
+.actions-cell svg {
+    display: block;
+}
+
+// ==========================================
+// RESPONSIVE
+// ==========================================
+
+@media (max-width: 767.98px) {
+    .content-panel {
+        padding: 1rem;
+    }
+
+    .page-heading {
+        font-size: 1.6rem;
+    }
+
+    .actions-cell {
+        min-width: 170px;
+    }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "delcastillom-maelina_devoir_touchepasauklaxon",
+  "version": "1.0.0",
+  "description": "Application web de covoiturage interne à une entreprise, développée dans le cadre de la formation Développeur Web et Web Mobile.",
+  "main": "index.js",
+  
+"scripts": {
+  "css:build": "sass --load-path=node_modules --no-source-map resources/scss/main.scss public/assets/css/main.css",
+  "css:watch": "sass --watch --load-path=node_modules resources/scss/main.scss public/assets/css/main.css"
+},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ramsesdcey-jpg/Devoir_touche-pas-au-klaxon.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ramsesdcey-jpg/Devoir_touche-pas-au-klaxon/issues"
+  },
+  "homepage": "https://github.com/ramsesdcey-jpg/Devoir_touche-pas-au-klaxon#readme",
+  "dependencies": {
+    "bootstrap": "^5.3.9"
+  },
+  "devDependencies": {
+    "sass": "^1.109.0"
+  }
+}
