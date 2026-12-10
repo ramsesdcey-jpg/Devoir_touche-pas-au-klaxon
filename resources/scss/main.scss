@@ -36,6 +36,18 @@ $border-radius-lg: 0.9rem;
 
 body {
     min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+body > main {
+    flex: 1 0 auto;
+}
+
+.site-footer {
+    margin-top: auto;
 }
 
 .site-header {

@@ -7,58 +7,117 @@ use App\Core\Security;
 
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-    <title>Connexion - Touche pas au klaxon</title>
-</head>
-<body>
-    <h1>Touche pas au klaxon</h1>
-    <h2>Connexion</h2>
 
-    <?php if ($error !== null): ?>
-        <p role="alert" style="color: red;">
-            <?= htmlspecialchars(
-                (string) $error,
-                ENT_QUOTES,
-                'UTF-8'
-            ) ?>
-        </p>
-    <?php endif; ?>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+            content="width=device-width, initial-scale=1.0">
 
-    <form method="POST" action="/connexion">
-        <input
-            type="hidden"
-            name="csrf_token"
-            value="<?= Security::csrfToken() ?>"
-        >
+        <title>Connexion - Touche pas au klaxon</title>
 
-        <div>
-            <label for="email">Adresse email</label>
-            <input
-                type="email"
-                id="email"
-                name="email"
-                required
-                autocomplete="username"
-            >
-        </div>
+        <link rel="stylesheet" href="/assets/css/main.css">
+    </head>
 
-        <div>
-            <label for="password">Mot de passe</label>
-            <input
-                type="password"
-                id="password"
-                name="password"
-                required
-                autocomplete="current-password"
-            >
-        </div>
+    <body>
+        <?php require dirname(__DIR__) . '/partials/header.php'; ?>
 
-        <button type="submit">Se connecter</button>
-    </form>
+        <main class="container py-5">
 
-    <p><a href="/">Retour à l'accueil</a></p>
-</body>
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8 col-lg-5">
+
+                    <section class="content-panel">
+
+                        <h1 class="page-heading text-center">
+                            Connexion
+                        </h1>
+
+                        <p class="text-center text-muted mb-4">
+                            Connectez-vous pour proposer un trajet
+                            ou consulter les coordonnées
+                            des conducteurs.
+                        </p>
+
+                        <?php if ($error !== null): ?>
+                            <div class="alert alert-danger" role="alert">
+                                <?= htmlspecialchars(
+                                    (string) $error,
+                                    ENT_QUOTES,
+                                    'UTF-8'
+                                ) ?>
+                            </div>
+                        <?php endif; ?>
+
+                        <form method="POST" action="/connexion">
+
+                            <input
+                                type="hidden"
+                                name="csrf_token"
+                                value="<?= htmlspecialchars(
+                                    Security::csrfToken(),
+                                    ENT_QUOTES,
+                                    'UTF-8'
+                                ) ?>"
+                            >
+
+                            <div class="mb-3">
+                                <label
+                                    for="email"
+                                    class="form-label"
+                                >
+                                    Adresse email
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    class="form-control"
+                                    required
+                                    autocomplete="username"
+                                >
+                            </div>
+
+                            <div class="mb-4">
+                                <label
+                                    for="password"
+                                    class="form-label"
+                                >
+                                    Mot de passe
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    class="form-control"
+                                    required
+                                    autocomplete="current-password"
+                                >
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary w-100"
+                            >
+                                Se connecter
+                            </button>
+
+                        </form>
+
+                        <div class="text-center mt-4">
+                            <a href="/" class="text-decoration-none">
+                                Retour à l'accueil
+                            </a>
+                        </div>
+
+                    </section>
+
+                </div>
+            </div>
+
+        </main>
+
+        <?php require dirname(__DIR__) . '/partials/footer.php'; ?>
+    </body>
 </html>
