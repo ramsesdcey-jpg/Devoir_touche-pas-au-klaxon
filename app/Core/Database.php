@@ -13,12 +13,38 @@ class Database
     /**
      * Crée une connexion PDO à la base MySQL.
      *
+     * Utilise une base séparée en environnement de test.
+     *
      * @return PDO Connexion active à la base.
      */
     public static function connect(): PDO
     {
-        $config = require dirname(__DIR__, 2)
-            . '/config/database.php';
+        $isTest = getenv('APP_ENV') === 'test';
+
+        $configFile = $isTest
+            ? '/config/database.test.php'
+            : '/config/database.php';
+
+        $configPath = dirname(__DIR__, 2) . $configFile;
+
+        if (!is_file($configPath)) {
+            throw new RuntimeException(
+                'Fichier de configuration MySQL introuvable.'
+            );
+        }
+
+        $config = require $configPath;
+
+        // Protection : ne jamais exécuter des tests
+        // sur une autre base de données.
+        if (
+            $isTest
+            && $config['dbname'] !== 'covoiturage_test'
+        ) {
+            throw new RuntimeException(
+                'Sécurité : base de test incorrecte.'
+            );
+        }
 
         $dsn = sprintf(
             'mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4',
@@ -28,7 +54,7 @@ class Database
         );
 
         try {
-            return new PDO(
+            $pdo = new PDO(
                 $dsn,
                 $config['username'],
                 $config['password'],
@@ -40,11 +66,27 @@ class Database
                     PDO::ATTR_EMULATE_PREPARES => false,
                 ]
             );
+
+            if ($isTest) {
+                $actualDatabase = $pdo->query(
+                    'SELECT DATABASE()'
+                )->fetchColumn();
+
+                if ($actualDatabase !== 'covoiturage_test') {
+                    throw new RuntimeException(
+                        'Sécurité : connexion hors base de test.'
+                    );
+                }
+            }
+
+            return $pdo;
         } catch (PDOException $exception) {
             error_log($exception->getMessage());
 
             throw new RuntimeException(
-                'Impossible de se connecter à la base.'
+                'Impossible de se connecter à la base.',
+                0,
+                $exception
             );
         }
     }

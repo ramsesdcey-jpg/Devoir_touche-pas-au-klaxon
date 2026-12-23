@@ -9,3 +9,4 @@
 /public/assets/css/*.map
 /config/database.php
 /node_modules/
+/config/database.test.php
