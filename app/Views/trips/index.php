@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+/** @var array<int, array<string, mixed>> $tripDetails */
+
 use App\Core\Security;
 
 ?>

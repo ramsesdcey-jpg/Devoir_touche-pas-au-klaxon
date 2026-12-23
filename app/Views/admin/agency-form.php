@@ -2,6 +2,12 @@
 
 declare(strict_types=1);
 
+/** @var string $title */
+/** @var string $action */
+/** @var array<string, mixed>|null $agency */
+/** @var string $ville */
+/** @var string|null $error */
+
 use App\Core\Security;
 ?>
 

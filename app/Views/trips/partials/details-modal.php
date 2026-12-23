@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+/** @var int $tripId */
+/** @var array<string, mixed> $detail */
+
 /**
  * Variables attendues :
  * $tripId : identifiant du trajet

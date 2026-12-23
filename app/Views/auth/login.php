@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+/** @var string|null $error */
+
 use App\Core\Security;
 ?>
 

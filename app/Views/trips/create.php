@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+/** @var string|null $error */
+/** @var array<int, array<string, mixed>> $agencies */
+
 use App\Core\Security;
 
 /**

@@ -87,15 +87,11 @@ class TripCreateController
         $agencyModel = new Agency();
 
         $valid = $departureId !== false
-            && $departureId !== null
             && $arrivalId !== false
-            && $arrivalId !== null
             && $departureId !== $arrivalId
             && $total !== false
-            && $total !== null
             && $total > 0
             && $available !== false
-            && $available !== null
             && $available >= 0
             && $available <= $total
             && $departure !== null
