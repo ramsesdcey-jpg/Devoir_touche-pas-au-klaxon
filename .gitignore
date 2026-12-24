@@ -1,12 +1,15 @@
 /vendor/
+/node_modules/
+
 /.env
 /.env.*
 !/.env.example
+
 /.phpunit.cache/
 /.phpunit.result.cache
 /.phpunit-watcher.yml
-/node_modules/
+/var/cache/
+
 /public/assets/css/*.map
 /config/database.php
-/node_modules/
 /config/database.test.php
